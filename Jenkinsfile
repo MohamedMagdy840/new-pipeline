@@ -2,18 +2,23 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello World') {
+        stage('Hello') {
             steps {
                 echo 'Hello World'
             }
         }
-        stage('run script') {
+        
+        stage('Hello NTI') {
             steps {
-                sh'''
-                chmod +x hello.sh
-                ./hello.sh
-                '''     
+                echo 'Hello NTI'
             }
         }
+        
+        stage('Hello ITI') {
+            steps {
+                echo 'Hello ITI'
+            }
+        }
+
     }
 }
