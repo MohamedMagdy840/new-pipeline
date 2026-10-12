@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -7,13 +8,32 @@ pipeline {
                 echo 'Hello World'
             }
         }
-        stage('run script') {
+
+        stage('Run Script') {
             steps {
-                sh'''
-                chmod +x hello.sh
-                ./hello.sh
-                '''     
+                sh '''
+                    chmod +x hello.sh
+                    ./hello.sh
+                '''
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished (success, failure, or aborted).'
+        }
+
+        success {
+            echo 'Pipeline executed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed!'
+        }
+
+        aborted {
+            echo 'Pipeline was aborted!'
         }
     }
 }
