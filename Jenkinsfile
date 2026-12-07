@@ -18,22 +18,4 @@ pipeline {
             }
         }
     }
-
-    post {
-        always {
-            echo 'Pipeline finished (success, failure, or aborted).'
-        }
-
-        success {
-            echo 'Pipeline executed successfully!'
-        }
-
-        failure {
-            echo 'Pipeline failed!'
-        }
-
-        aborted {
-            echo 'Pipeline was aborted!'
-        }
-    }
 }
